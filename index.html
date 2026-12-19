@@ -1,0 +1,171 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelGo | Bus & Train Booking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+    <div class="logo">✈ TravelGo</div>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#booking">Book Tickets</a>
+        <a href="#account">Account</a>
+        <a href="#history">My Bookings</a>
+        <a href="#contact">Contact</a>
+    </nav>
+    <div class="user-area">
+        <span id="userStatus">Welcome, Guest!</span>
+        <button id="logoutBtn" onclick="logout()" hidden>Logout</button>
+    </div>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <p class="tagline">YOUR JOURNEY STARTS HERE</p>
+        <h1>Explore the World<br>With TravelGo</h1>
+        <p>Book your bus and train tickets easily and comfortably.</p>
+        <a href="#booking" class="hero-btn">Book Your Journey</a>
+    </div>
+</section>
+
+<section class="account-section" id="account">
+    <h2>Customer Account</h2>
+    <p class="subtitle">Register or log in to book your tickets.</p>
+
+    <div class="account-container">
+
+        <form id="registerForm" class="account-card">
+            <h3>Create Account</h3>
+            <input type="text" id="regName" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email Address" required>
+            <input type="password" id="regPassword" placeholder="Password" minlength="6" required>
+            <button type="submit">Register</button>
+        </form>
+
+        <form id="loginForm" class="account-card">
+            <h3>Welcome Back</h3>
+            <input type="email" id="loginEmail" placeholder="Email Address" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <button type="submit">Login</button>
+        </form>
+
+    </div>
+</section>
+
+<section class="booking-section" id="booking">
+    <h2>Find Your Journey</h2>
+    <p class="subtitle">Choose your destination and travel preferences.</p>
+
+    <form id="bookingForm" class="booking-form">
+
+        <div class="form-group">
+            <label for="from">From</label>
+            <input type="text" id="from" placeholder="Departure city" required>
+        </div>
+
+        <div class="form-group">
+            <label for="to">To</label>
+            <input type="text" id="to" placeholder="Destination city" required>
+        </div>
+
+        <div class="form-group">
+            <label for="travelDate">Travel Date</label>
+            <input type="date" id="travelDate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="travelType">Travel Type</label>
+            <select id="travelType">
+                <option value="bus">Bus</option>
+                <option value="train">Train</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="passengers">Passengers</label>
+            <select id="passengers">
+                <option value="1">1 Passenger</option>
+                <option value="2">2 Passengers</option>
+                <option value="3">3 Passengers</option>
+                <option value="4">4 Passengers</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="comfort">Comfort</label>
+            <select id="comfort">
+                <option value="all">All Types</option>
+                <option value="AC">AC</option>
+                <option value="Non-AC">Non-AC</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="travelClass">Travel Class</label>
+            <select id="travelClass">
+                <option value="all">All Classes</option>
+                <option value="AC Seater">AC Seater</option>
+                <option value="Non-AC Seater">Non-AC Seater</option>
+            </select>
+        </div>
+
+        <button type="submit" class="search-btn">Search Tickets</button>
+    </form>
+</section>
+
+<section class="results-section" id="results">
+    <h2>Available Services</h2>
+    <p class="subtitle">Choose the service that suits your journey.</p>
+    <div id="travelResults" class="travel-results">
+        <p class="empty-message">Search your journey to see available services.</p>
+    </div>
+</section>
+
+<section id="seatSection" class="seat-section" hidden>
+    <h2>Select Your Seats</h2>
+    <p id="selectedService"></p>
+    <div class="seat-legend">
+        <span>⬜ Available</span>
+        <span>🟩 Selected</span>
+    </div>
+    <div id="seatContainer" class="seat-container"></div>
+    <p id="selectedCount">Selected Seats: 0</p>
+    <div id="passengerDetails"></div>
+    <p id="bookingFare"></p>
+    <button onclick="confirmBooking()" class="confirm-btn">
+        Confirm Booking
+    </button>
+</section>
+
+<section id="history" class="history-section">
+    <h2>My Booking History</h2>
+    <p class="subtitle">View your previous bookings.</p>
+    <div id="bookingHistory">
+        <p class="empty-message">Please log in to view your bookings.</p>
+    </div>
+</section>
+
+<section class="contact-section" id="contact">
+    <h2>Contact Us</h2>
+    <p>Have questions? We are happy to help.</p>
+    <div class="contact-details">
+        <p>📧 Email: travelgo@example.com</p>
+        <p>📞 Phone: +91 9876543210</p>
+        <p>📍 India</p>
+    </div>
+</section>
+
+<footer>
+    <h3>✈ TravelGo</h3>
+    <p>Your journey, our priority.</p>
+    <p>© 2026 TravelGo. All Rights Reserved.</p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
